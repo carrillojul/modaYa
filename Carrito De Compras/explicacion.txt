@@ -1,0 +1,8 @@
+
+js/auth.js: Se incluye en todos los archivos HTML (index.html, login.html, pago.html, register.html, perfil.html) para la autenticación y la gestión de sesiones.
+js/carrito.js: Se incluye en index.html y pago.html para la funcionalidad del carrito de compras.
+js/pago.js: Se incluye en pago.html para el procesamiento de pagos.
+js/producto.js: No se incluye directamente, pero la clase Producto se utiliza en js/carrito.js y js/pago.js.
+js/orden.js: No se incluye directamente, pero la clase Orden se utiliza en js/pago.js.
+js/cliente.js: No se incluye directamente, pero la clase Cliente se utiliza en js/auth.js.
+Todos los archivos JS están en uso, ya sea enlazados directamente o sus clases se utilizan en otros scripts incluidos.

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ModaYa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/Pagos.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../html/index.html"><img src="../img/logo4.png" alt="ModaYa"></a></div>
+            <div class="nav-toggle" id="navToggle">&#9776;</div>
+            <div class="nav-links">
+                <a href="#">Mujeres</a>
+                <a href="#">Hombres</a>
+                <a href="#">Accesorios</a>
+                <a href="#">Novedades</a>
+                <a href="#" class="nav-favorite"><img src="../img/favoritos.png" alt=""></a>
+                <a href="#" class="nav-account">Cuenta <img src="../img/cuenta.png" alt=""></a>
+                <a href="#" class="nav-cart"><img src="../img/compra.png" alt=""></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1>Finalizar Compra</h1>
+            <div class="checkout-steps">
+                <div class="step active" id="step1">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Información de Envío</span>
+                </div>
+                <div class="step" id="step2">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Método de Pago</span>
+                </div>
+                <div class="step" id="step3">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Confirmación</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+            <div class="checkout-step active" id="shippingStep">
+                <div class="step-content">
+                    <h2>Información de Envío</h2>
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion">Dirección de envío *</label>
+                            <input type="text" id="direccion" name="direccion" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ciudad">Ciudad *</label>
+                                <input type="text" id="ciudad" name="ciudad" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notas">Notas adicionales</label>
+                            <textarea id="notas" name="notas" rows="3" placeholder="Instrucciones especiales de entrega..."></textarea>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-primary" onclick="paymentGateway.nextStep()">Continuar al Pago</button>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-step" id="paymentStep">
+                <div class="step-content">
+                    <h2>Método de Pago</h2>
+                    <div class="order-summary">
+                        <h3>Resumen del Pedido</h3>
+                        <div id="cartItems"></div>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Envío:</span>
+                            <span id="shipping">$15.000</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">$0</span>
+                        </div>
+                    </div>
+                    <div class="payment-methods">
+                        <h3>Selecciona un método de pago</h3>
+
+                        <div class="payment-method" data-method="credit-card">
+                            <div class="method-header">
+                                <input type="radio" id="credit-card" name="paymentMethod" value="credit-card" checked>
+                                <label for="credit-card">Tarjeta de Crédito/Débito</label>
+                                <div class="method-icons">
+                                    <img src="../img/tarjeta.png" alt="Tarjetas">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="cash">
+                            <div class="method-header">
+                                <input type="radio" id="cash" name="paymentMethod" value="cash">
+                                <label for="cash">Pago contra entrega</label>
+                                <div class="method-info">
+                                    <span>Paga cuando recibas tu pedido</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="transfer">
+                            <div class="method-header">
+                                <input type="radio" id="transfer" name="paymentMethod" value="transfer">
+                                <label for="transfer">Transferencia Bancaria</label>
+                                <div class="method-info">
+                                    <span>Pago directo a nuestra cuenta</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="credit-card-form" id="creditCardForm">
+                        <h3>Información de la Tarjeta</h3>
+                        <div class="form-section">
+                            <div class="form-group">
+                                <label for="cardNumber">Número de Tarjeta *</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Nombre en la Tarjeta *</label>
+                                <input type="text" id="cardName" name="cardName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Fecha de Expiración *</label>
+                                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/AA" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bank-transfer-form" id="bankTransferForm" style="display: none;">
+                        <h3>Información Bancaria - Nuestros Bancos</h3>
+                        <div class="bank-info">
+                            <div class="bank-details">
+                                <div class="bank-item">
+                                    <strong>Banco: Bancolombia</strong><br>
+                                    <strong>Cuenta: 123-456789-0</strong><br>
+                                    <strong>Titular: ModaYa S.A.S</strong><br>
+                                    <strong>Tipo: Cuenta Corriente</strong>
+                                </div>
+                                <div class="bank-item">
+                                    <strong>Banco: Davivienda</strong><br>
+                                    <strong>Cuenta: 987-654321-9</strong><br>
+                                    <strong>Titular: ModaYa S.A.S</strong><br>
+                                    <strong>Tipo: Cuenta Ahorros</strong>
+                                </div>
+                            </div>
+                            <div class="transfer-instructions">
+                                <p><strong>Importante:</strong></p>
+                                <ul>
+                                    <li>Usa tu número de orden como referencia de pago</li>
+                                    <li>El pago debe realizarse antes del envío</li>
+                                    <li>Una vez realizado el pago, envía el comprobante a nuestro WhatsApp</li>
+                                    <li>El pedido se procesará una vez confirmado el pago</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary" onclick="paymentGateway.previousStep()">Volver</button>
+                        <button type="button" class="btn btn-primary" onclick="paymentGateway.processPayment()">Procesar Pago</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-step" id="confirmationStep">
+                <div class="step-content">
+                    <div class="confirmation-container">
+                        <div class="confirmation-icon">
+                            <div class="success-icon">✓</div>
+                        </div>
+                        <h2>¡Pedido Confirmado!</h2>
+                        <p>Tu pedido ha sido procesado exitosamente. Recibirás un correo de confirmación en breve.</p>
+
+                        <div class="order-details">
+                            <h3>Detalles del Pedido</h3>
+                            <div class="order-info">
+                                <div class="info-row">
+                                    <span>Número de Orden:</span>
+                                    <span id="orderNumber">#MODA001234</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Total Pagado:</span>
+                                    <span id="finalTotal">$0</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Método de Pago:</span>
+                                    <span id="paymentMethodText">Tarjeta de Crédito</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="confirmation-actions">
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='../html/index.html'">Continuar Comprando</button>
+                            <button type="button" class="btn btn-secondary" onclick="paymentGateway.printOrder()">Imprimir Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Procesando pago...</p>
+        </div>
+    </div>
+    <script src="../js/menuScroll.js"></script>
+    <script src="../js/CarritoCompras.js"></script>
+    <script src="../js/Pagos.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - ModaYa</title>
+    <link rel="stylesheet" href="../css/perfil-usuario.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="contenedor-perfil">
+        <nav class="menu-lateral" id="menu-lateral">
+            <div class="perfil-usuario-header">
+                <div class="avatar-usuario">
+                    <img src="../img/avatar.jpg" alt="Avatar de usuario" id="avatar-usuario">
+                </div>
+                <h3 id="nombre-usuario">Pepe </h3>
+                <p id="email-usuario">Pepe.pepito@email.com</p>
+            </div>
+
+            <ul class="lista-menu">
+                <li class="item-menu">
+                    <a href="#perfil" class="enlace-menu activo" id="enlace-perfil">
+                        <i class="fas fa-user"></i>
+                        <span>Mi Perfil</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#pedidos" class="enlace-menu" id="enlace-pedidos">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Mis Pedidos</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#direcciones" class="enlace-menu" id="enlace-direcciones">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Direcciones</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#favoritos" class="enlace-menu" id="enlace-favoritos">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#notificaciones" class="enlace-menu" id="enlace-notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificaciones</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#configuracion" class="enlace-menu" id="enlace-configuracion">
+                        <i class="fas fa-cog"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="item-menu">
+                    <a href="#ayuda" class="enlace-menu" id="enlace-ayuda">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Ayuda</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="menu-footer">
+                <a href="../html/login.html" class="enlace-cerrar-sesion" id="enlace-cerrar-sesion">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </nav>
+
+        <main class="contenido-principal" id="contenido-principal">
+            <section class="seccion-contenido activo" id="seccion-perfil">
+                <div class="contenedor-seccion">
+                    <h2>Mi Perfil</h2>
+
+                    <div class="tarjeta-informacion">
+                        <h3>Información Personal</h3>
+                        <div class="formulario-perfil">
+                            <div class="grupo-campo">
+                                <label for="campo-nombre">Nombre completo</label>
+                                <input type="text" id="campo-nombre" value="pepito" class="campo-formulario">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="campo-email">Correo electrónico</label>
+                                <input type="email" id="campo-email" value="Pepe.pepito@email.com" class="campo-formulario">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="campo-telefono">Teléfono</label>
+                                <input type="tel" id="campo-telefono" value="+57 300 440 2322" class="campo-formulario">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="campo-fecha-nacimiento">Fecha de nacimiento</label>
+                                <input type="date" id="campo-fecha-nacimiento" value="1990-05-15" class="campo-formulario">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="campo-genero">Género</label>
+                                <select id="campo-genero" class="campo-formulario">
+                                    <option value="femenino" selected>  Masculino</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="otro">Otro</option>
+                                    <option value="prefiero-no-decir">Prefiero no decir</option>
+                                </select>
+                            </div>
+
+                            <div class="grupo-botones">
+                                <button class="boton-guardar" id="boton-guardar-perfil">Guardar Cambios</button>
+                                <button class="boton-cancelar" id="boton-cancelar-perfil">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-informacion">
+                        <h3>Preferencias</h3>
+                        <div class="preferencias">
+                            <div class="opcion-preferencia">
+                                <label class="interruptor">
+                                    <input type="checkbox" id="notificaciones-email" checked>
+                                    <span class="controlador"></span>
+                                    <span class="etiqueta">Notificaciones por email</span>
+                                </label>
+                            </div>
+
+                            <div class="opcion-preferencia">
+                                <label class="interruptor">
+                                    <input type="checkbox" id="notificaciones-sms" checked>
+                                    <span class="controlador"></span>
+                                    <span class="etiqueta">Notificaciones por SMS</span>
+                                </label>
+                            </div>
+
+                            <div class="opcion-preferencia">
+                                <label class="interruptor">
+                                    <input type="checkbox" id="newsletter">
+                                    <span class="controlador"></span>
+                                    <span class="etiqueta">Suscribirse al newsletter</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="seccion-contenido" id="seccion-pedidos">
+                <div class="contenedor-seccion">
+                    <h2>Mis Pedidos</h2>
+
+                    <div class="filtros-pedidos">
+                        <div class="grupo-filtros">
+                            <select class="filtro-select" id="filtro-estado">
+                                <option value="todos">Todos los pedidos</option>
+                                <option value="pendiente">Pendientes</option>
+                                <option value="enviado">Enviados</option>
+                                <option value="entregado">Entregados</option>
+                                <option value="cancelado">Cancelados</option>
+                            </select>
+
+                            <input type="date" class="filtro-fecha" id="filtro-desde" placeholder="Desde">
+                            <input type="date" class="filtro-fecha" id="filtro-hasta" placeholder="Hasta">
+                        </div>
+                    </div>
+
+                    <div class="lista-pedidos">
+                        <div class="tarjeta-pedido">
+                            <div class="cabecera-pedido">
+                                <div class="info-pedido">
+                                    <h4>Pedido #12345</h4>
+                                    <p class="fecha-pedido">15 Sep 2025</p>
+                                </div>
+                                <div class="estado-pedido estado-pendiente">Pendiente</div>
+                            </div>
+
+                            <div class="detalles-pedido">
+                                <div class="productos-pedido">
+                                    <div class="producto-pedido">
+                                        <img src="../img/camisas/camisa1.jpg" alt="Producto" class="imagen-producto">
+                                        <div class="info-producto">
+                                            <h5>Camisa Verde</h5>
+                                            <p>Talla: M | Color: Verde</p>
+                                            <p class="precio-producto">$50.000</p>
+                                        </div>
+                                        <div class="cantidad-producto">x1</div>
+                                    </div>
+
+                                    <div class="producto-pedido">
+                                        <img src="../img/camisas/gorra1.png" alt="Producto" class="imagen-producto">
+                                        <div class="info-producto">
+                                            <h5>Gorra Blanca</h5>
+                                            <p>Talla: S | Color: Blanco</p>
+                                            <p class="precio-producto">$25.000<p>
+                                        </div>
+                                        <div class="cantidad-producto">x1</div>
+                                    </div>
+                                </div>
+
+                                <div class="resumen-pedido">
+                                    <div class="fila-resumen">
+                                        <span>Subtotal:</span>
+                                        <span>$75.000</span>
+                                    </div>
+                                    <div class="fila-resumen">
+                                        <span>Envío:</span>
+                                        <span>$15.000</span>
+                                    </div>
+                                    <div class="fila-resumen total">
+                                        <span>Total:</span>
+                                        <span>$90.000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="acciones-pedido">
+                                <button class="boton-secundario">Ver Detalles</button>
+                                <button class="boton-secundario">Cancelar Pedido</button>
+                            </div>
+                        </div>
+
+            <section class="seccion-contenido" id="seccion-direcciones">
+                <div class="contenedor-seccion">
+                    <h2>Mis Direcciones</h2>
+
+                    <div class="lista-direcciones">
+                        <div class="tarjeta-direccion">
+                            <div class="cabecera-direccion">
+                                <h4>Dirección Principal</h4>
+                                <button class="boton-editar" id="editar-direccion-1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                            <div class="contenido-direccion">
+                                <p><strong>pepes</p>
+                                <p>Calle san juan</p>
+                                <p> Medellin Colombia</p>
+                                <p>Teléfono: +57 3012019691</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="boton-agregar" id="agregar-direccion">
+                        <i class="fas fa-plus"></i>
+                        Agregar Nueva Dirección
+                    </button>
+                </div>
+            </section>
+
+    
+            <section class="seccion-contenido" id="seccion-favoritos">
+                <div class="contenedor-seccion">
+                    <h2>Mis Favoritos</h2>
+
+                    <div class="grid-favoritos">
+                        <div class="tarjeta-favorito">
+                            <img src="../imagenes/producto-fav1.jpg" alt="Producto favorito" class="imagen-favorito">
+                            <div class="info-favorito">
+                                <h4>Vestido Elegante Negro</h4>
+                                <p class="precio-favorito"></p>
+                                <div class="acciones-favorito">
+                                    <button class="boton-favorito">Ver Producto</button>
+                                    <button class="boton-eliminar-favorito">
+                                        <i class="fas fa-heart-broken"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-favorito">
+                            <img src="../imagenes/producto-fav2.jpg" alt="Producto favorito" class="imagen-favorito">
+                            <div class="info-favorito">
+                                <h4>Chaqueta de Cuero</h4>
+                                <p class="precio-favorito"></p>
+                                <div class="acciones-favorito">
+                                    <button class="boton-favorito">Ver Producto</button>
+                                    <button class="boton-eliminar-favorito">
+                                        <i class="fas fa-heart-broken"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+</body>
+</html>

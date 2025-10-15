@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaYa</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../html/index.html"><img src="../img/logo4.png" alt=""></a></div>
+            <div class="nav-toggle" id="navToggle">&#9776;</div>
+            <div class="nav-links">
+                <a href="#">Mujeres</a>
+                <a href="#">Hombres</a>
+                <a href="#">Accesorios</a>
+                <a href="#">Novedades</a>
+                <a href="../html/Pagos.html" class="nav-checkout">Pagar</a>
+                <a href="#" class="nav-favorite"><img src="../img/favoritos.png" alt=""></a>
+                <a href="../html/login.html" class="nav-account">Cuenta <img src="../img/cuenta.png" alt=""></a>
+                <a href="#" class="nav-cart"><img src="../img/compra.png" alt=""></a>
+            </div>
+        </div>
+    </nav>
+    <header id="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 - Video Banner -->
+            <div class="hero-slide active">
+                <!--<div class="video-banner">
+                    <video autoplay muted loop playsinline>
+                        <source src="../img/vBanner5.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                    <div class="video-overlay"></div>
+                </div>-->
+                <div class="imgslider1">
+                    <img src="../img/Banner/2.jpg" alt="ModaYa Collection">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Nueva Coleccion ModaYa</h1>
+                        <p>Diseñamos Pensando en usuarios reales, no expertos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="image-banner">
+                    <img src="../img/Banner/11.jpg" alt="ModaYa Collection">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>Estilo & Sostenibilidad</h2>
+                        <p>Moda responsable que cuida del planeta y resalta tu personalidad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev-btn" id="prevBtn">
+                <span>&#8249;</span>
+            </button>
+            <button class="slider-btn next-btn" id="nextBtn">
+                <span>&#8250;</span>
+            </button>
+        </div>
+        <div class="slider-indicators">
+            <span class="indicator active" data-slide="0"></span>
+            <span class="indicator" data-slide="1"></span>
+        </div>
+    </header>
+    <section class="seccion-tarjetas">
+        <div class="container">
+            <h2>Destacados Nueva Coleccion</h2>
+            <div class="contenedor-tarjetas">
+                <div class="carousel-container">
+                    <button class="carousel-btn prev-btn" id="prevBtnCards">&#8249;</button>
+                    <div class="tarjetas-carousel">
+                        <div class="tarjetas">
+                            <div class="tarjeta-producto" id="product-card-1">
+                                <img src="../img/camisas/camisa1.jpg" alt="">
+                                <h3 class="nombre-producto">Camisa Verde</h3>
+                                <p class="precio-producto">$50.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-2">
+                                <img src="../img/camisas/gorra1.png" alt="Gorra">
+                                <h3 class="nombre-producto">Gorra Blanca</h3>
+                                <p class="precio-producto">$25.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-3">
+                                <img src="../img/camisas/buzo1.png" alt="buzo">
+                                <h3 class="nombre-producto">Buzo Negro</h3>
+                                <p class="precio-producto">$80.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-4">
+                                <img src="../img/camisas/pantalon2.jpg" alt="Pantalon">
+                                <h3 class="nombre-producto">Pantalon Negro</h3>
+                                <p class="precio-producto">$30.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-5">
+                                <img src="../img/camisas/camisa2.jpg" alt="Camisa">
+                                <h3 class="nombre-producto">PCamisa Blanca</h3>
+                                <p class="precio-producto">$50.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-6">
+                                <img src="../img/camisas/zapatos1.png" alt="Zapatos">
+                                <h3 class="nombre-producto">Zapatos Grises</h3>
+                                <p class="precio-producto">$95.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-7">
+                                <img src="../img/camisas/pantaloneta1.png" alt="Pantaloneta">
+                                <h3 class="nombre-producto">Pantaloneta Blanca</h3>
+                                <p class="precio-producto">$40.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                            <div class="tarjeta-producto" id="product-card-8">
+                                <img src="../img/camisas/camisa deportiva.jpg" alt="Camisa Deportiva">
+                                <h3 class="nombre-producto">Camisa Bayern</h3>
+                                <p class="precio-producto">$85.000</p>
+                                <button class="boton-agregar-carrito">Agregar al Carrito</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next-btn" id="nextBtnCards">&#8250;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="seccion-cuatro-cuadros">
+        <div class="container">
+            <h2>Categorias</h2>
+            <div class="contenedor-cuadros">
+                <div class="cuadro">
+                    <img src="../img/Cuadro2.webp" alt="Ropa Mujeres">
+                    <h3>Mujeres</h3>
+                    <p>Descubre la última moda femenina</p>
+                </div>
+                <div class="cuadro">
+                    <img src="../img/cuadro1.webp" alt="Ropa Hombres">
+                    <h3>Hombres</h3>
+                    <p>Estilo y comodidad para él</p>
+                </div>
+                <div class="cuadro">
+                    <img src="../img/cuadro3.png" alt="Accesorios">
+                    <h3>Accesorios</h3>
+                    <p>Complementa tu look perfecto</p>
+                </div>
+                <div class="cuadro">
+                    <img src="../img/camisas/Novedades.jpg" alt="">" alt="Nueva Temporada">
+                    <h3>Nueva Temporada</h3>
+                    <p>Las últimas tendencias del momento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="imagen2">
+        <div class="container">
+            <img src="../img/Banner/10.jpg" alt="ModaYa Collection">
+            <h4 class="texto-img">ESTILO AMBIENTAL</h4>
+        </div>
+    </div>
+    </section>
+    <section class="quienesSomos">
+        <div class="container">
+            <h3 class="marca">ModaYa</h3>
+            <p class="texto">somos una empresa dedicada a crear estilos de calidad mediante el uso de materiales de reciclaje. Hemos crecido desde la tienda virtual en instagram hasta estar en la web y alcanzar hogares alrededor del mundo. Estamos para quedarnos en el mercado de la nueva era digital</p>
+        </div>
+    </section>
+    <section class="iconos">
+        <div class="container">
+            <div class="iconos-flex">
+                <div class="icono-item">
+                    <img src="../img/Envio.png" alt="Envío Rápido">
+                    <h4>Envío Rápido</h4>
+                </div>
+                <div class="icono-item">
+                    <img src="../img/MoneyBack.png" alt="Devolución de Dinero">
+                    <h4>Devolución de Dinero</h4>
+                </div>
+                <div class="icono-item">
+                    <img src="../img/Phone.png" alt="Dudas? Llama">
+                    <h4>¿Dudas? Llama</h4>
+                </div>
+                <div class="icono-item">
+                    <img src="../img/reciclar.png" alt="100% Reciclable">
+                    <h4>100% Reciclable</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <section class="footer">
+            <div class="container">
+                <div class="footer-principal">
+                    <div class="enlaces-sociales">
+                        <div class="links">
+                            <a class="link" href="#">Sobre Nosotros</a>
+                            <a class="link" href="#">Regístrate</a>
+                            <a class="link" href="#">Promociones</a>
+                            <a class="link" href="#">Reciclaje</a>
+                            <a class="link" href="#">Contacto</a>
+                        </div>
+                        <div class="social-horizontal">
+                            <img src="../img/facebook.webp" alt="Facebook">
+                            <img src="../img/instagram.webp" alt="Instagram">
+                            <img src="../img/whatsapp.webp" alt="Whatsapp">
+                        </div>
+                    </div>
+                </div>
+                <p class="copyright">&copy; 2025 ModaYa. Todos los derechos reservados.</p>
+            </div>
+        </section>
+    </footer>
+    <div class="whatsapp-float">
+        <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20información%20sobre%20sus%20productos" target="_blank" class="whatsapp-btn">
+            <img src="../img/whatsapp.webp" alt="WhatsApp">
+            <span class="whatsapp-text">¡Escríbenos!</span>
+        </a>
+    </div>
+    <script src="../js/menuScroll.js"></script>
+    <script src="../js/heroSlider.js"></script>
+    <script src="../js/Productos.js"></script>
+    <script src="../js/CarritoCompras.js"></script>
+    <script src="../js/Favoritos.js"></script>
+</body>
+</html>

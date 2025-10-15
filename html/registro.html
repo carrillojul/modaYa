@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - ModaYa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/autenticacion.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../html/index.html"><img src="../img/logo4.png" alt=""></a></div>
+            <div class="nav-toggle" id="navToggle">&#9776;</div>
+            <div class="nav-links">
+                <a href="#">Mujeres</a>
+                <a href="#">Hombres</a>
+                <a href="#">Accesorios</a>
+                <a href="#">Novedades</a>
+                <a href="../html/Pagos.html" class="nav-checkout">Pagar</a>
+                <a href="#" class="nav-favorite"><img src="../img/favoritos.png" alt=""></a>
+                <a href="../html/login.html" class="nav-account">Cuenta <img src="../img/cuenta.png" alt=""></a>
+                <a href="#" class="nav-cart"><img src="../img/compra.png" alt=""></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contenedor-registro">
+        <div class="contenedor-autenticacion">
+            <div class="caja-formulario">
+                <div class="logo-formulario">
+                    <img src="../img/logo4.png" alt="ModaYa">
+                </div>
+
+                <h1 class="titulo-formulario">Crear Cuenta</h1>
+                <p class="subtitulo-formulario">Únete a la familia ModaYa</p>
+
+                <div id="mensaje-error" class="mensaje-error"></div>
+                <div id="mensaje-exito" class="mensaje-exito"></div>
+
+                <form id="formulario-registro">
+                    <div class="grupo-campo">
+                        <label for="nombre-completo" class="etiqueta-campo">Nombre Completo</label>
+                        <input type="text" id="nombre-completo" name="nombre-completo" class="campo-entrada" placeholder="Tu nombre completo" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="correo-registro" class="etiqueta-campo">Correo Electrónico</label>
+                        <input type="email" id="correo-registro" name="correo-registro" class="campo-entrada" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="contrasena-registro" class="etiqueta-campo">Contraseña</label>
+                        <input type="password" id="contrasena-registro" name="contrasena-registro" class="campo-entrada" placeholder="Mínimo 8 caracteres" required>
+                        <div id="indicador-fuerza" class="indicador-fuerza"></div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="confirmar-contrasena" class="etiqueta-campo">Confirmar Contraseña</label>
+                        <input type="password" id="confirmar-contrasena" name="confirmar-contrasena" class="campo-entrada" placeholder="Repite tu contraseña" required>
+                    </div>
+
+                    <div class="terminos-condiciones">
+                        <input type="checkbox" id="aceptar-terminos" name="aceptar-terminos" required>
+                        <label for="aceptar-terminos">
+                            Acepto los <a href="#" target="_blank">Términos y Condiciones</a> y la <a href="#" target="_blank">Política de Privacidad</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="boton-principal" id="boton-registrarse">
+                        Crear Cuenta
+                    </button>
+
+                    <div class="separador">
+                        <span>¿Ya tienes una cuenta?</span>
+                    </div>
+
+                    <button type="button" class="boton-secundario" id="boton-ir-login">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="enlaces-navegacion">
+                    <a href="../html/index.html" class="enlace-navegacion">← Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/menuScroll.js"></script>
+    <script src="../js/autenticacion.js"></script>
+</body>
+</html>

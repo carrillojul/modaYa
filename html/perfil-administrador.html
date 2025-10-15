@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador - ModaYa</title>
+    <link rel="stylesheet" href="../css/perfil-administrador.css">
+    <link rel="stylesheet" href="../css/perfil-usuario.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <aside class="menu-lateral">
+            <div class="cabecera-menu">
+                <div class="logo-administrador">
+                    <h2>ModaYa</h2>
+                    <span>Panel Admin</span>
+                </div>
+                <div class="perfil-admin">
+                    <div class="avatar-usuario"><img src="../img/administrador.jpg" alt=""></div>
+                    <div class="info-admin">
+                        <h3>El Diablo</h3>
+                        <p>admin@modaya.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="navegacion-menu">
+                <ul class="lista-menu">
+                    <li class="item-menu activo" data-seccion="dashboard">
+                        <span class="icono-menu">📊</span>
+                        <span class="texto-menu">Dashboard</span>
+                    </li>
+                    <li class="item-menu" data-seccion="productos">
+                        <span class="icono-menu">👕</span>
+                        <span class="texto-menu">Productos</span>
+                    </li>
+                    <li class="item-menu" data-seccion="pedidos">
+                        <span class="icono-menu">📦</span>
+                        <span class="texto-menu">Pedidos</span>
+                    </li>
+                    <li class="item-menu" data-seccion="usuarios">
+                        <span class="icono-menu">👥</span>
+                        <span class="texto-menu">Usuarios</span>
+                    </li>
+                    <li class="item-menu" data-seccion="reportes">
+                        <span class="icono-menu">📈</span>
+                        <span class="texto-menu">Reportes</span>
+                    </li>
+                    <li class="item-menu" data-seccion="inventario">
+                        <span class="icono-menu">📋</span>
+                        <span class="texto-menu">Inventario</span>
+                    </li>
+                    <li class="item-menu" data-seccion="configuracion">
+                        <span class="icono-menu">⚙️</span>
+                        <span class="texto-menu">Configuración</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="pie-menu">
+                <button class="boton-cerrar-sesion" id="cerrar-sesion">
+                    <span class="icono-menu">🚪</span>
+                    <span class="texto-menu">Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="seccion-contenido activo" id="dashboard">
+                <div class="cabecera-seccion">
+                    <h1>Dashboard</h1>
+                    <div class="controles-fecha">
+                        <select id="filtro-periodo">
+                            <option value="hoy">Hoy</option>
+                            <option value="semana">Esta Semana</option>
+                            <option value="mes" selected>Este Mes</option>
+                            <option value="trimestre">Este Trimestre</option>
+                            <option value="ano">Este Año</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-estadisticas">
+                    <div class="tarjeta-estadistica">
+                        <div class="icono-estadistica">💰</div>
+                        <div class="contenido-estadistica">
+                            <h3>Ventas Totales</h3>
+                            <p class="valor-estadistica">$125,230</p>
+                            <span class="cambio-estadistica positivo">+12.5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta-estadistica">
+                        <div class="icono-estadistica">📦</div>
+                        <div class="contenido-estadistica">
+                            <h3>Pedidos</h3>
+                            <p class="valor-estadistica">47</p>
+                            <span class="cambio-estadistica positivo">+8.2%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta-estadistica">
+                        <div class="icono-estadistica">👥</div>
+                        <div class="contenido-estadistica">
+                            <h3>Clientes</h3>
+                            <p class="valor-estadistica">92</p>
+                            <span class="cambio-estadistica positivo">+15.3%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta-estadistica">
+                        <div class="icono-estadistica">👕</div>
+                        <div class="contenido-estadistica">
+                            <h3>Productos</h3>
+                            <p class="valor-estadistica">56</p>
+                            <span class="cambio-estadistica negativo">-2.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-graficos">
+                    <div class="grafico-ventas">
+                        <h3>Ventas por Categoría</h3>
+                        <canvas id="grafico-ventas-categoria" width="400" height="200"></canvas>
+                    </div>
+                    
+                    <div class="grafico-pedidos">
+                        <h3>Estado de Pedidos</h3>
+                        <canvas id="grafico-estado-pedidos" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!--<div class="tabla-reciente">
+                    <h3>Actividad Reciente</h3>
+                    <div class="contenedor-tabla">
+                        <table id="tabla-actividad">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Acción</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>María García</td>
+                                    <td>Realizó pedido #1234</td>
+                                    <td>2024-01-15 14:30</td>
+                                    <td class="estado-completado">Completado</td>
+                                </tr>
+                                <tr>
+                                    <td>Carlos López</td>
+                                    <td>Registró cuenta nueva</td>
+                                    <td>2024-01-15 13:45</td>
+                                    <td class="estado-pendiente">Pendiente</td>
+                                </tr>
+                                <tr>
+                                    <td>Ana Rodríguez</td>
+                                    <td>Canceló pedido #1230</td>
+                                    <td>2024-01-15 12:20</td>
+                                    <td class="estado-cancelado">Cancelado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="productos">
+                <div class="cabecera-seccion">
+                    <h1>Gestión de Productos</h1>
+                    <button class="boton-primario" id="agregar-producto">
+                        <span>➕</span>
+                        Agregar Producto
+                    </button>
+                </div>
+
+                <div class="filtros-productos">
+                    <div class="grupo-filtros">
+                        <input type="text" id="buscar-producto" placeholder="Buscar productos...">
+                        <select id="filtro-categoria">
+                            <option value="">Todas las categorías</option>
+                            <option value="ropa-hombre">Ropa Hombre</option>
+                            <option value="ropa-mujer">Ropa Mujer</option>
+                            <option value="accesorios">Accesorios</option>
+                            <option value="calzado">Calzado</option>
+                        </select>
+                        <select id="filtro-estado">
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                            <option value="agotado">Agotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-productos" id="grid-productos">
+                    <div class="tarjeta-producto">
+                        <div class="imagen-producto">
+                            <img src="../imagenes/camisa-hombre.jpg" alt="Camisa Hombre">
+                            <div class="acciones-rapidas">
+                                <button class="boton-editar">✏️</button>
+                                <button class="boton-eliminar">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="info-producto">
+                            <h3>Camisa Casual Hombre</h3>
+                            <p class="categoria-producto">Ropa Hombre</p>
+                            <p class="precio-producto">$29.99</p>
+                            <p class="stock-producto">Stock: 45</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="pedidos">
+                <div class="cabecera-seccion">
+                    <h1>Gestión de Pedidos</h1>
+                    <div class="filtros-pedidos">
+                        <select id="filtro-estado-pedido">
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="procesando">Procesando</option>
+                            <option value="enviado">Enviado</option>
+                            <option value="entregado">Entregado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                        <input type="date" id="filtro-fecha-pedido">
+                    </div>
+                </div>
+
+                <div class="lista-pedidos" id="lista-pedidos">
+                    <div class="tarjeta-pedido">
+                        <div class="cabecera-pedido">
+                            <div class="info-principal">
+                                <h3>Pedido #1234</h3>
+                                <p>María García</p>
+                            </div>
+                            <div class="estado-pedido pendiente">Pendiente</div>
+                        </div>
+                        <div class="detalles-pedido">
+                            <p><strong>Fecha:</strong> 2024-01-15</p>
+                            <p><strong>Total:</strong> $89.97</p>
+                            <p><strong>Productos:</strong> 3 items</p>
+                        </div>
+                        <div class="acciones-pedido">
+                            <button class="boton-ver-detalles">Ver Detalles</button>
+                            <button class="boton-actualizar-estado">Actualizar Estado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="usuarios">
+                <div class="cabecera-seccion">
+                    <h1>Gestión de Usuarios</h1>
+                    <button class="boton-secundario" id="exportar-usuarios">
+                        <span>📥</span>
+                        Exportar
+                    </button>
+                </div>
+
+                <div class="filtros-usuarios">
+                    <input type="text" id="buscar-usuario" placeholder="Buscar usuarios...">
+                    <select id="filtro-tipo-usuario">
+                        <option value="">Todos los tipos</option>
+                        <option value="cliente">Cliente</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <div class="tabla-usuarios">
+                    <table id="tabla-usuarios">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Fecha Registro</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>María García</td>
+                                <td>maria@example.com</td>
+                                <td>2024-01-10</td>
+                                <td class="estado-activo">Activo</td>
+                                <td>
+                                    <button class="boton-editar-usuario">✏️</button>
+                                    <button class="boton-eliminar-usuario">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="reportes">
+                <div class="cabecera-seccion">
+                    <h1>Reportes y Análisis</h1>
+                    <button class="boton-primario" id="generar-reporte">
+                        <span>📊</span>
+                        Generar Reporte
+                    </button>
+                </div>
+
+                <div class="grid-reportes">
+                    <div class="tarjeta-reporte">
+                        <h3>Ventas Mensuales</h3>
+                        <canvas id="grafico-ventas-mensual" width="300" height="150"></canvas>
+                        <button class="boton-descargar">Descargar PDF</button>
+                    </div>
+                    
+                    <div class="tarjeta-reporte">
+                        <h3>Productos Más Vendidos</h3>
+                        <div class="lista-top-productos">
+                            <div class="item-top">
+                                <span class="ranking">1</span>
+                                <span class="nombre-producto">Camisa Casual</span>
+                                <span class="ventas">127 unidades</span>
+                            </div>
+                        </div>
+                        <button class="boton-ver-mas">Ver Más</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="inventario">
+                <div class="cabecera-seccion">
+                    <h1>Control de Inventario</h1>
+                    <button class="boton-secundario" id="ajustar-inventario">
+                        <span>📝</span>
+                        Ajustar Stock
+                    </button>
+                </div>
+
+                <div class="alertas-inventario">
+                    <div class="alerta-stock-bajo">
+                        <span class="icono-alerta">⚠️</span>
+                        <span>5 productos con stock bajo</span>
+                    </div>
+                </div>
+
+                <div class="tabla-inventario">
+                    <table id="tabla-inventario">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock Actual</th>
+                                <th>Stock Mínimo</th>
+                                <th>Estado</th>
+                                <th>Última Actualización</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Camisa Casual Hombre</td>
+                                <td>45</td>
+                                <td>10</td>
+                                <td class="estado-normal">Normal</td>
+                                <td>2024-01-14</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="seccion-contenido" id="configuracion">
+                <div class="cabecera-seccion">
+                    <h1>Configuración del Sitio</h1>
+                    <button class="boton-guardar" id="guardar-configuracion">Guardar Cambios</button>
+                </div>
+
+                <div class="formulario-configuracion">
+                    <div class="seccion-configuracion">
+                        <h3>Información General</h3>
+                        <div class="campo-formulario">
+                            <label for="nombre-tienda">Nombre de la Tienda</label>
+                            <input type="text" id="nombre-tienda" value="ModaYa">
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="email-contacto">Email de Contacto</label>
+                            <input type="email" id="email-contacto" value="contacto@modaya.com">
+                        </div>
+                    </div>
+
+                    <div class="seccion-configuracion">
+                        <h3>Configuración de Envíos</h3>
+                        <div class="campo-formulario">
+                            <label for="costo-envio">Costo de Envío Estándar</label>
+                            <input type="number" id="costo-envio" value="5.99" step="0.01">
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="envio-gratis">Mínimo para Envío Gratis</label>
+                            <input type="number" id="envio-gratis" value="50.00" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="seccion-configuracion">
+                        <h3>Mantenimiento</h3>
+                        <div class="campo-formulario">
+                            <label class="interruptor">
+                                <input type="checkbox" id="modo-mantenimiento">
+                                <span class="controlador"></span>
+                                Modo Mantenimiento
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>-->
+
+    <!--<script src="../js/perfil-administrador.js"></script>-->
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pago - TiendaTech</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">TiendaTech</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li class="has-dropdown">
+            <a href="index.html#carrito" id="carrito-link"
+              >Carrito <span id="cart-count">0</span></a
+            >
+            <div id="carrito-dropdown" class="carrito-dropdown">
+              <div id="carrito-items"></div>
+              <div id="carrito-total">Total: COP 0</div>
+              <button id="btn-vaciar-carrito">Vaciar Carrito</button>
+              <button id="btn-comprar">Comprar</button>
+            </div>
+          </li>
+          <li id="li-inicio-sesion" style="display: none">
+            <a href="login.html" id="enlace-inicio-sesion">Iniciar sesión</a>
+          </li>
+          <li id="perfil-usuario" style="display: list-item">
+            <span id="nombre-usuario"></span> |
+            <a href="perfil.html" id="enlace-editar-perfil">Editar Perfil</a> |
+            <a href="#" id="enlace-cerrar-sesion">Cerrar sesión</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="contenedor-autenticacion">
+      <div class="formulario-autenticacion">
+        <h2>Procesar Pago</h2>
+        <div id="resumen-carrito">
+          <h3>Resumen del Carrito</h3>
+          <div id="items-resumen"></div>
+          <p id="total-resumen">Total: COP 0</p>
+        </div>
+        <form id="formulario-pago">
+          <h3>Información de Envío</h3>
+          <label for="nombre-destinatario">Nombre del Destinatario:</label>
+          <input
+            type="text"
+            id="nombre-destinatario"
+            class="entrada-autenticacion"
+            required
+            placeholder="Juan Pérez"
+          />
+          <label for="direccion">Dirección:</label>
+          <input
+            type="text"
+            id="direccion"
+            class="entrada-autenticacion"
+            required
+            placeholder="Calle 123 #45-67"
+          />
+          <label for="ciudad">Ciudad:</label>
+          <input
+            type="text"
+            id="ciudad"
+            class="entrada-autenticacion"
+            required
+            placeholder="Bogotá"
+          />
+          <label for="codigo-postal">Código Postal:</label>
+          <input
+            type="text"
+            id="codigo-postal"
+            class="entrada-autenticacion"
+            required
+            placeholder="110111"
+          />
+          <label for="telefono">Teléfono:</label>
+          <input
+            type="tel"
+            id="telefono"
+            class="entrada-autenticacion"
+            required
+            placeholder="300 123 4567"
+          />
+
+          <h3>Información de Pago</h3>
+          <label for="nombre-tarjeta">Nombre en la Tarjeta:</label>
+          <input
+            type="text"
+            id="nombre-tarjeta"
+            class="entrada-autenticacion"
+            required
+            placeholder="Juan Pérez"
+          />
+          <label for="numero-tarjeta">Número de Tarjeta:</label>
+          <input
+            type="text"
+            id="numero-tarjeta"
+            class="entrada-autenticacion"
+            required
+            placeholder="1234 5678 9012 3456"
+            maxlength="19"
+          />
+          <label for="fecha-expiracion">Fecha de Expiración:</label>
+          <input
+            type="text"
+            id="fecha-expiracion"
+            class="entrada-autenticacion"
+            required
+            placeholder="MM/YY"
+            maxlength="5"
+          />
+          <label for="cvv">CVV:</label>
+          <input
+            type="text"
+            id="cvv"
+            class="entrada-autenticacion"
+            required
+            placeholder="123"
+            maxlength="3"
+          />
+          <button type="submit" id="boton-pagar" class="boton-autenticacion">
+            Pagar Ahora
+          </button>
+        </form>
+        <p><a href="index.html">Volver al Carrito</a></p>
+      </div>
+    </main>
+
+    <!-- Modal para mostrar la orden -->
+    <div id="modal-orden" class="modal-overlay">
+      <div class="modal-content">
+        <h2>Orden Confirmada</h2>
+        <pre id="orden-detalles"></pre>
+        <button class="close-btn" onclick="aceptarOrden()">Aceptar</button>
+      </div>
+    </div>
+    <footer class="footer">
+      <p>&copy; 2025 TiendaTech - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/cliente.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/orden.js" defer></script>
+    <script src="../js/pago.js" defer></script>
+  </body>
+</html>

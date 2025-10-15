@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - ModaYa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/autenticacion.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../html/index.html"><img src="../img/logo4.png" alt=""></a></div>
+            <div class="nav-toggle" id="navToggle">&#9776;</div>
+            <div class="nav-links">
+                <a href="#">Mujeres</a>
+                <a href="#">Hombres</a>
+                <a href="#">Accesorios</a>
+                <a href="#">Novedades</a>
+                <a href="../html/Pagos.html" class="nav-checkout">Pagar</a>
+                <a href="#" class="nav-favorite"><img src="../img/favoritos.png" alt=""></a>
+                <a href="../html/login.html" class="nav-account">Cuenta <img src="../img/cuenta.png" alt=""></a>
+                <a href="#" class="nav-cart"><img src="../img/compra.png" alt=""></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contenedor-login">
+        <div class="contenedor-autenticacion">
+            <div class="caja-formulario">
+                <div class="logo-formulario">
+                    <img src="../img/logo4.png" alt="ModaYa">
+                </div>
+
+                <h1 class="titulo-formulario">Iniciar Sesión</h1>
+                <p class="subtitulo-formulario">Bienvenido de vuelta a ModaYa</p>
+
+                <div id="mensaje-error" class="mensaje-error"></div>
+                <div id="mensaje-exito" class="mensaje-exito"></div>
+
+                
+                <div class="contenedor-botones-tipo-login">
+                    <button type="button" class="boton-tipo-login activo" id="boton-usuario-normal">
+                         Usuario
+                    </button>
+                    <button type="button" class="boton-tipo-login" id="boton-administrador">
+                         Administrador
+                    </button>
+                </div>
+
+                
+                <form id="formulario-login-usuario" class="formulario-tipo-login activo">
+                    <div class="grupo-campo">
+                        <label for="correo-usuario" class="etiqueta-campo">Correo Electrónico</label>
+                        <input type="email" id="correo-usuario" name="correo-usuario" class="campo-entrada" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="contrasena-usuario" class="etiqueta-campo">Contraseña</label>
+                        <input type="password" id="contrasena-usuario" name="contrasena-usuario" class="campo-entrada" placeholder="Tu contraseña" required>
+                    </div>
+
+                    <div class="opciones-campo">
+                        <div class="recordar-contrasena">
+                            <input type="checkbox" id="recordar-sesion-usuario" name="recordar-sesion-usuario">
+                            <label for="recordar-sesion-usuario">Recordar mi sesión</label>
+                        </div>
+                        <a href="#" class="enlace-olvidar">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                   <a href="../html/perfil-usuario.html">
+                        <button type="submit" class="boton-principal" id="boton-iniciar-sesion-usuario">
+                            Iniciar Sesión como Usuario
+                        </button>
+                    </a> 
+                </form>
+
+                
+                <form id="formulario-login-admin" class="formulario-tipo-login">
+                    <div class="grupo-campo">
+                        <label for="correo-admin" class="etiqueta-campo">Correo Administrador</label>
+                        <input type="email" id="correo-admin" name="correo-admin" class="campo-entrada" placeholder="admin@modaya.com" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="contrasena-admin" class="etiqueta-campo">Contraseña Administrador</label>
+                        <input type="password" id="contrasena-admin" name="contrasena-admin" class="campo-entrada" placeholder="Contraseña de administrador" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="codigo-admin" class="etiqueta-campo">Código de Seguridad</label>
+                        <input type="password" id="codigo-admin" name="codigo-admin" class="campo-entrada" placeholder="Código de acceso admin" required>
+                    </div>
+
+                    <div class="opciones-campo">
+                        <div class="recordar-contrasena">
+                            <input type="checkbox" id="recordar-sesion-admin" name="recordar-sesion-admin">
+                            <label for="recordar-sesion-admin">Recordar acceso</label>
+                        </div>
+                        <a href="#" class="enlace-olvidar">¿Problemas de acceso?</a>
+                    </div>
+
+                    <button type="submit" class="boton-principal" id="boton-iniciar-sesion-admin">
+                        Acceder como Administrador
+                    </button>
+                </form>
+
+                <div class="separador">
+                    <span>¿No tienes una cuenta?</span>
+                </div>
+
+                <button type="button" class="boton-secundario" id="boton-ir-registro">
+                    Crear Cuenta Nueva
+                </button>
+
+                <div class="enlaces-navegacion">
+                    <a href="../html/index.html" class="enlace-navegacion">← Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/menuScroll.js"></script>
+    <script src="../js/autenticacion.js"></script>
+</body>
+</html>

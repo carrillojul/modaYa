@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión - TiendaTech</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">TiendaTech</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li class="has-dropdown">
+            <a href="index.html#carrito" id="carrito-link"
+              >Carrito <span id="cart-count">0</span></a
+            >
+            <div id="carrito-dropdown" class="carrito-dropdown">
+              <div id="carrito-items"></div>
+              <div id="carrito-total">Total: COP 0</div>
+              <button id="btn-vaciar-carrito">Vaciar Carrito</button>
+              <button id="btn-comprar">Comprar</button>
+            </div>
+          </li>
+          <li id="li-registro">
+            <a href="register.html" id="enlace-registro">Registrarse</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="contenedor-autenticacion">
+      <div class="formulario-autenticacion">
+        <h2>Iniciar Sesión</h2>
+        <form id="formulario-inicio-sesion">
+          <label for="email-inicio-sesion">Email:</label>
+          <input
+            type="email"
+            id="email-inicio-sesion"
+            class="entrada-autenticacion"
+            required
+          />
+          <label for="contrasena-inicio-sesion">Contraseña:</label>
+          <input
+            type="password"
+            id="contrasena-inicio-sesion"
+            class="entrada-autenticacion"
+            required
+          />
+          <button
+            type="submit"
+            id="boton-inicio-sesion"
+            class="boton-autenticacion"
+          >
+            Iniciar Sesión
+          </button>
+        </form>
+        <p>
+          No tienes cuenta?
+          <a href="register.html" id="enlace-registro-desde-login"
+            >Regístrate aquí</a
+          >
+        </p>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2025 TiendaTech - Todos los derechos reservados</p>
+    </footer>
+    <script src="../js/cliente.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+  </body>
+</html>

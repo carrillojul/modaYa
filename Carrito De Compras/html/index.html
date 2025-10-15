@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda Tech</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">TiendaTech</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Productos</a></li>
+          <li class="has-dropdown">
+            <a href="#" id="carrito-link"
+              >Carrito <span id="cart-count">0</span></a
+            >
+            <div id="carrito-dropdown" class="carrito-dropdown">
+              <div id="carrito-items"></div>
+              <div id="carrito-total">Total: COP 0</div>
+              <button id="btn-vaciar-carrito">Vaciar Carrito</button>
+              <button id="btn-comprar">Comprar</button>
+            </div>
+          </li>
+          <li id="li-inicio-sesion">
+            <a href="login.html" id="enlace-inicio-sesion">Iniciar sesión</a>
+          </li>
+          <li id="perfil-usuario" style="display: none">
+            <span id="nombre-usuario"></span> |
+            <a href="perfil.html" id="enlace-editar-perfil">Editar Usuario</a> |
+            <a href="#" id="enlace-cerrar-sesion">Cerrar sesión</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="banner">
+      <div class="banner-content">
+        <h1>La mejor tecnología a tu alcance</h1>
+        <p>Encuentra laptops, celulares, audífonos y mucho más</p>
+      </div>
+    </section>
+    <main class="productos">
+      <div class="producto">
+        <img src="../img/laptop.jpg" alt="Laptop" />
+        <h3 id="name-laptop">Laptop Pro</h3>
+        <p id="price-laptop">COP 2.200.000</p>
+        <button id="btn-laptop">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/phone.jpg" alt="Celular" />
+        <h3 id="name-smartphone">Iphone X</h3>
+        <p id="price-smartphone">COP 2.800.000</p>
+        <button id="btn-smartphone">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/81qbzefhniL.jpg" alt="Audífonos" />
+        <h3 id="name-audifonos">Audífonos Beats</h3>
+        <p id="price-audifonos">COP 200.000</p>
+        <button id="btn-audifonos">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/tablet1.jpg" alt="Tablet" />
+        <h3 id="name-tablet">Tablet</h3>
+        <p id="price-tablet">COP 1.500.000</p>
+        <button id="btn-tablet">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/reloj.webp" alt="Smartwatch" />
+        <h3 id="name-watch">Smartwatch</h3>
+        <p id="price-watch">COP 250.000</p>
+        <button id="btn-watch">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/consola.jpg" alt="Consola" />
+        <h3 id="name-console">Nintendo Entertainment System</h3>
+        <p id="price-console">COP 600.000</p>
+        <button id="btn-console">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/camara.webp" alt="Cámara" />
+        <h3 id="name-camera">Cámara Sony</h3>
+        <p id="price-camera">COP 1.000.000</p>
+        <button id="btn-camera">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/teclado mecanico.jpg" alt="Teclado" />
+        <h3 id="name-keyboard">Teclado Mecánico</h3>
+        <p id="price-keyboard">COP 150.000</p>
+        <button id="btn-keyboard">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="../img/mouse.webp" alt="Mouse" />
+        <h3 id="name-mouse">Mouse Gamer</h3>
+        <p id="price-mouse">COP 50.000</p>
+        <button id="btn-mouse">Agregar al carrito</button>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2025 TiendaTech - Todos los derechos reservados</p>
+    </footer>
+    <script src="../js/cliente.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+  </body>
+</html>
